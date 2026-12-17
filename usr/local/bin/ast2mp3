@@ -1,0 +1,7 @@
+#!/bin/sh
+LAME="/usr/bin/lame"
+UID="$1"
+DIR="/var/spool/asterisk/monitor"
+$LAME -V2 $DIR/$UID.wav $DIR/$UID.mp3
+rm -f $DIR/$UID.wav
+/var/lib/asterisk/agi-bin/send_record.php "$UID"
